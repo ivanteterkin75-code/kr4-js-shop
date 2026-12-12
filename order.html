@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Toys Shop — магазин мягких игрушек: косатки, мишки, зайки и другие плюшевые друзья.">
+<title>Заявка — Toys Shop</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="js/data.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/modal.js" defer></script>
+<script src="js/validation.js" defer></script>
+<script src="js/catalog.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+<div class="container header__inner">
+<a class="header__logo" href="index.html" aria-label="Toys Shop — на главную">Toys<span>Shop</span></a>
+<div class="header__tools">
+<button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Тёмная тема</button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+</div>
+<nav id="nav" class="nav" aria-label="Основная навигация"><ul class="nav__list"><li><a class="nav__link" href="index.html">Главная</a></li><li><a class="nav__link" href="catalog.html">Каталог</a></li><li><a class="nav__link" href="cart.html">Корзина <span class="badge" id="cart-count">0</span><span class="visually-hidden"> товаров в корзине</span></a></li><li><a class="nav__link" href="order.html" aria-current="page">Заявка</a></li><li><a class="nav__link" href="contacts.html">Контакты</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="main">
+
+<div class="container section">
+<h1>Заявка на заказ</h1>
+<div class="order-layout">
+<form id="order-form" class="order-form" novalidate>
+<div class="form__group"><label for="order-name">Имя</label><input id="order-name" name="name" type="text" autocomplete="name" aria-describedby="order-name-error"><p class="form-error" id="order-name-error"></p></div>
+<div class="form__group"><label for="order-email">Email</label><input id="order-email" name="email" type="email" autocomplete="email" aria-describedby="order-email-error"><p class="form-error" id="order-email-error"></p></div>
+<div class="form__group"><label for="order-phone">Телефон</label><input id="order-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 123-45-67" aria-describedby="order-phone-error"><p class="form-error" id="order-phone-error"></p></div>
+<div class="form__group form__group--wide"><label for="order-comment">Комментарий</label><textarea id="order-comment" name="comment" rows="4" maxlength="300" aria-describedby="order-comment-error"></textarea><p class="form-error" id="order-comment-error"></p></div>
+<div class="form__group form__group--wide"><label class="filter__option"><input id="order-agree" name="agree" type="checkbox" aria-describedby="order-agree-error"> Согласен на обработку данных</label><p class="form-error" id="order-agree-error"></p></div>
+<div class="form__group form__group--wide"><button class="btn" type="submit" id="order-submit">Отправить заявку</button><p id="form-status" role="status" class="form-status"></p></div>
+</form>
+<aside class="summary" aria-label="Состав заказа"><h2>Ваш заказ</h2><div id="order-summary"></div></aside>
+</div></div>
+</main>
+<footer class="footer">
+<div class="container footer__inner">
+<p>© 2026 Toys Shop. Учебный проект.</p>
+<p><a href="contacts.html">Контакты</a></p>
+</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="success-dialog" class="modal" aria-labelledby="success-title"><div class="modal__content">
+<h2 id="success-title">Заявка отправлена</h2>
+<p id="success-text"></p>
+<div class="modal__actions"><a class="btn" href="catalog.html">В каталог</a><button class="btn btn--outline" type="button" data-close-modal>Закрыть</button></div>
+</div></dialog>
+</body>
+</html>

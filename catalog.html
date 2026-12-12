@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Toys Shop — магазин мягких игрушек: косатки, мишки, зайки и другие плюшевые друзья.">
+<title>Каталог — Toys Shop</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="js/data.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/modal.js" defer></script>
+<script src="js/validation.js" defer></script>
+<script src="js/catalog.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+<div class="container header__inner">
+<a class="header__logo" href="index.html" aria-label="Toys Shop — на главную">Toys<span>Shop</span></a>
+<div class="header__tools">
+<button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Тёмная тема</button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+</div>
+<nav id="nav" class="nav" aria-label="Основная навигация"><ul class="nav__list"><li><a class="nav__link" href="index.html">Главная</a></li><li><a class="nav__link" href="catalog.html" aria-current="page">Каталог</a></li><li><a class="nav__link" href="cart.html">Корзина <span class="badge" id="cart-count">0</span><span class="visually-hidden"> товаров в корзине</span></a></li><li><a class="nav__link" href="order.html">Заявка</a></li><li><a class="nav__link" href="contacts.html">Контакты</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="main">
+
+<div class="container section">
+<h1>Каталог игрушек</h1>
+<div class="catalog-controls" role="search" aria-label="Поиск и фильтры каталога">
+<div class="form__group"><label for="catalog-search">Поиск по названию</label><input id="catalog-search" type="search" placeholder="Например, косатка" autocomplete="off"></div>
+<div class="form__group"><label for="category-filter">Категория</label><select id="category-filter"><option value="all">Все категории</option><option value="sea">Морские</option><option value="forest">Лесные</option><option value="fantasy">Сказочные</option></select></div>
+<div class="form__group"><label for="sort-select">Сортировка</label><select id="sort-select">
+<option value="default">По умолчанию</option><option value="price-asc">Цена: по возрастанию</option><option value="price-desc">Цена: по убыванию</option><option value="title-asc">Название: А–Я</option><option value="rating-desc">Рейтинг: сначала высокий</option></select></div>
+<div class="catalog-controls__row"><label class="filter__option"><input type="checkbox" id="only-available"> Только в наличии</label>
+<button class="btn btn--outline" type="button" id="reset-filters">Сбросить</button></div>
+</div>
+<p id="catalog-count" class="catalog-count" role="status" aria-live="polite"></p>
+<ul class="products-grid" id="products-grid"></ul>
+<p id="catalog-empty" class="empty" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+<nav id="pagination" class="pagination" aria-label="Страницы каталога"></nav>
+</div>
+</main>
+<footer class="footer">
+<div class="container footer__inner">
+<p>© 2026 Toys Shop. Учебный проект.</p>
+<p><a href="contacts.html">Контакты</a></p>
+</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="product-dialog" class="modal" aria-labelledby="pd-title"><div class="modal__content">
+<img id="pd-image" class="modal__image" alt="" width="640" height="480">
+<h2 id="pd-title"></h2>
+<p id="pd-meta" class="muted"></p>
+<p id="pd-description"></p>
+<p id="pd-price" class="product__price"></p>
+<div class="modal__actions"><button class="btn" type="button" id="pd-add" data-action="add-to-cart">В корзину</button><button class="btn btn--outline" type="button" data-close-modal>Закрыть</button></div>
+</div></dialog>
+</body>
+</html>
